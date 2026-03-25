@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import Navbar from "@/components/Navbar";
-import ProfileForm from "@/components/ProfileForm";
+import Navbar from "@/components/organisms/Navbar";
+import ProfileForm from "@/components/organisms/ProfileForm";
 import type { Profile } from "@/lib/types";
 
 export default async function EditProfilePage() {
@@ -11,9 +11,7 @@ export default async function EditProfilePage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/auth/login");
-  }
+  if (!user) redirect("/auth/login");
 
   const { data: profile } = await supabase
     .from("profiles")
